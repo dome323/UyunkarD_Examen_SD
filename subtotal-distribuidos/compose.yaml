@@ -1,0 +1,13 @@
+services:
+  entrada:
+    build: ./entrada
+    ports:
+      - "8083:5000"
+    environment:
+      PROCESADOR_URL: http://procesaor:5001
+    depends_on:
+      - procesador
+  procesador:
+    build: ./procesador
+    expose:
+      - "5001"
